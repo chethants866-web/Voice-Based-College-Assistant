@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+        a {
+            display: inline-block;
+            margin: 12px;
+            padding: 12px 22px;
+            background: #1769d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{ student_name }}!</h1>
+        <h2>Student Dashboard</h2>
+        <p>You have successfully logged in.</p>
+        <hr>
+
+<h2>My Chat History</h2>
+
+{% if chat_history %}
+    {% for chat in chat_history %}
+        <div>
+            <p><b>Question:</b> {{ chat[1] }}</p>
+            <p><b>Answer:</b> {{ chat[2] }}</p>
+            <p><small>{{ chat[3] }}</small></p>
+            <hr>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No chat history available.</p>
+{% endif %}
+
+        <a href="/">Open College AI Assistant</a>
+        <a href="/student/logout">Logout</a>
+    </div>
+</body>
+</html>

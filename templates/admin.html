@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Pro | Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fc;
+    color: #202944;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #171d38, #292c55);
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #a99aff;
+    margin: 8px 12px 45px;
+}
+
+.nav-title {
+    color: #929bb9;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 12px;
+}
+
+.nav a {
+    display: block;
+    padding: 14px;
+    color: #cbd0e2;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 7px;
+    transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: linear-gradient(90deg, #6257e8, #8b5cf6);
+    color: white;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #7b849b;
+    margin-top: 6px;
+}
+
+.admin-profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(30,40,80,.06);
+    font-weight: 600;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(110deg, #36318e, #7162ed);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(90,80,200,.15);
+}
+
+.hero h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #e6e4ff;
+    line-height: 1.6;
+}
+
+/* SUMMARY */
+.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid #edf0f8;
+    box-shadow: 0 5px 18px rgba(40,50,100,.04);
+}
+
+.card-icon {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #7b849b;
+}
+
+/* FORM PANEL */
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #edf0f8;
+    box-shadow: 0 5px 20px rgba(40,50,100,.045);
+    margin-top: 28px;
+}
+
+.panel h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.panel-description {
+    color: #7b849b;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 14px;
+    border: 1px solid #e0e5f0;
+    border-radius: 11px;
+    background: #fafbff;
+    outline: none;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+textarea:focus {
+    border-color: #6257e8;
+    box-shadow: 0 0 0 3px rgba(98,87,232,.1);
+}
+
+.save-button {
+    margin-top: 23px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #6257e8, #8b5cf6);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.save-button:hover {
+    opacity: .9;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    color: #9299aa;
+    font-size: 12px;
+    padding: 25px 0 5px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin: 5px 10px 18px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav a {
+        padding: 10px;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .admin-profile {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .cards,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">✦ CAMPUS PRO</div>
+
+        <div class="nav-title">ADMIN MENU</div>
+
+        <nav class="nav">
+            <a href="#dashboard" class="active">⌂ Dashboard</a>
+            <a href="#manage">▦ Manage Information</a>
+            <a href="#timetable">📅 Timetable</a>
+            <a href="#notices">📢 Notices</a>
+        </nav>
+
+        <div class="nav-title">ACCOUNT</div>
+
+        <nav class="nav">
+            <a href="/">◎ Student Portal</a>
+            <a href="/admin/logout">↪ Logout</a>
+        </nav>
+
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage your college information and updates.</p>
+            </div>
+
+            <div class="admin-profile">🛡️ Administrator</div>
+        </header>
+
+        <section class="hero">
+            <h2>Welcome, Administrator!</h2>
+            <p>
+                Manage academic information, examination details,
+                holidays, notices and college contact information
+                from one centralized dashboard.
+            </p>
+        </section>
+
+        <h2 class="section-title">Management Overview</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <h3>Timetable</h3>
+                <p>Update class schedule information.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Examinations</h3>
+                <p>Maintain examination information.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📢</div>
+                <h3>College Notices</h3>
+                <p>Maintain college announcements.</p>
+            </div>
+
+        </section>
+
+        <section class="panel" id="manage">
+
+            <h2>College Information Management</h2>
+
+            <p class="panel-description">
+                Update the information used by the College AI Assistant.
+            </p>
+
+            <form method="POST" action="/admin">
+
+                <div class="form-grid">
+
+                    <div class="form-group" id="timetable">
+                        <label>📅 Timetable Information</label>
+                        <textarea name="timetable"
+                        placeholder="Enter timetable details...">{{ college_info.get('timetable', '') }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📝 Examination Information</label>
+                        <textarea name="exam"
+                        placeholder="Enter examination details...">{{ college_info.get('exam', '') }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🏖️ Holiday Information</label>
+                        <textarea name="holiday"
+                        placeholder="Enter holiday details...">{{ college_info.get('holiday', '') }}</textarea>
+                    </div>
+
+                    <div class="form-group" id="notices">
+                        <label>📢 College Notices</label>
+                        <textarea name="notice"
+                        placeholder="Enter college notices...">{{ college_info.get('notice', '') }}</textarea>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>☎️ College Contact Information</label>
+                        <textarea name="contact"
+                        placeholder="Enter college contact details...">{{ college_info.get('contact', '') }}</textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="save-button">
+                    💾 Save College Information
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer class="footer">
+            Campus Pro | Administrator Panel
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

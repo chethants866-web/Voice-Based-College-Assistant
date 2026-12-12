@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Pro | Student Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+:root {
+    --primary: #6257e8;
+    --secondary: #8b5cf6;
+    --dark: #17213b;
+    --muted: #77819a;
+    --background: #f4f6fc;
+    --white: #ffffff;
+}
+
+body {
+    background: var(--background);
+    color: var(--dark);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #171d38, #252c50);
+    color: white;
+    padding: 30px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #a99aff;
+    margin: 5px 12px 45px;
+    letter-spacing: 1px;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #929bb9;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 12px;
+}
+
+.nav a {
+    display: block;
+    padding: 14px;
+    margin-bottom: 8px;
+    color: #c9cde0;
+    text-decoration: none;
+    border-radius: 11px;
+    transition: 0.25s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: linear-gradient(90deg, #6559e9, #8b5cf6);
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.profile {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(30, 40, 80, .06);
+    font-weight: 600;
+}
+
+/* HERO */
+.hero {
+    min-height: 235px;
+    padding: 38px;
+    border-radius: 20px;
+    color: white;
+    background:
+        linear-gradient(100deg, rgba(38, 35, 112, .96),
+        rgba(99, 87, 232, .75)),
+        url("https://images.unsplash.com/photo-1562774053-701939374585?w=1400")
+        center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(75, 67, 180, .18);
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 1.7;
+    color: #eeeeff;
+}
+
+.hero-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 16px;
+    background: rgba(255,255,255,.18);
+    border-radius: 30px;
+    width: fit-content;
+    font-size: 13px;
+}
+
+/* SECTION */
+.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.card {
+    background: white;
+    padding: 23px 20px;
+    border-radius: 17px;
+    border: 1px solid #edf0f8;
+    box-shadow: 0 5px 20px rgba(40, 50, 100, .045);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(50, 60, 120, .12);
+}
+
+.icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 24px;
+    margin-bottom: 17px;
+}
+
+.purple { background: #eeeaff; }
+.blue { background: #e7f1ff; }
+.orange { background: #fff0df; }
+.green { background: #e4f8ed; }
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CONTENT GRID */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.panel {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    border: 1px solid #edf0f8;
+    box-shadow: 0 5px 20px rgba(40, 50, 100, .045);
+    min-width: 0;
+}
+
+.panel h3 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* CHAT */
+.chat-box {
+    height: 280px;
+    overflow-y: auto;
+    background: #f7f8fd;
+    border: 1px solid #edf0f7;
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 14px;
+}
+
+.message {
+    padding: 12px 15px;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    max-width: 88%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.user {
+    background: #6257e8;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.bot {
+    background: #e9eafa;
+    color: #303653;
+    border-bottom-left-radius: 3px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 9px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #e1e5f0;
+    border-radius: 10px;
+    background: #fafbff;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    border: none;
+    padding: 12px 19px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #4d42ca;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.voice-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.voice-buttons button {
+    background: #ecebff;
+    color: #5145c9;
+}
+
+.voice-buttons button:hover {
+    background: #dedbff;
+}
+
+/* NOTICES */
+.notice {
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f6;
+}
+
+.notice:last-child {
+    border-bottom: none;
+}
+
+.notice strong {
+    font-size: 14px;
+}
+
+.notice p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.quote {
+    margin-top: 20px;
+    padding: 18px;
+    background: linear-gradient(120deg, #eeeaff, #f1eaff);
+    color: #5748bd;
+    border-radius: 12px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    color: #9299aa;
+    font-size: 12px;
+    padding: 25px 0 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin: 5px 10px 18px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav a {
+        padding: 10px;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 20px 15px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .profile {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .hero {
+        padding: 25px;
+        min-height: 210px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .chat-input {
+        flex-wrap: wrap;
+    }
+
+    .chat-input input {
+        flex-basis: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">✦ CAMPUS PRO</div>
+
+        <div class="nav-title">MAIN MENU</div>
+
+        <nav class="nav">
+            <a href="#home" class="active">⌂ Dashboard</a>
+            <a href="#assistant">✦ AI Assistant</a>
+            <a href="#quick">▦ Quick Access</a>
+            <a href="#notices">♢ Notices</a>
+        </nav>
+
+        <div class="nav-title">ACCOUNT</div>
+
+        <nav class="nav">
+            <a href="/student/dashboard">◎ Student Portal</a>
+            <a href="/student/logout">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main" id="home">
+
+        <header class="topbar">
+            <div>
+                <h1>Student Dashboard</h1>
+                <p>Your college information, all in one place.</p>
+            </div>
+
+            <div class="profile">🎓 Student Portal</div>
+        </header>
+
+        <section class="hero">
+            <h2>Welcome to Campus Pro!</h2>
+
+            <p>
+                Your smart college companion. Access academic
+                information, college updates and AI assistance
+                through one simple platform.
+            </p>
+
+            <span class="hero-tag">✦ Smart Campus Experience</span>
+        </section>
+
+        <section id="quick">
+            <h2 class="section-title">Quick Access</h2>
+
+            <div class="cards">
+
+                <div class="card" onclick="showInfo('timetable')">
+                    <div class="icon purple">📅</div>
+                    <h3>Timetable</h3>
+                    <p>View your class schedule and timings.</p>
+                </div>
+
+                <div class="card" onclick="showInfo('exam')">
+                    <div class="icon blue">📝</div>
+                    <h3>Examination</h3>
+                    <p>Get examination-related information.</p>
+                </div>
+
+                <div class="card" onclick="showInfo('holiday')">
+                    <div class="icon orange">🏖️</div>
+                    <h3>Holidays</h3>
+                    <p>Find college holiday information.</p>
+                </div>
+
+                <div class="card" onclick="showInfo('notice')">
+                    <div class="icon green">📢</div>
+                    <h3>College Notices</h3>
+                    <p>Stay updated with college announcements.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel" id="assistant">
+
+                <h3>✦ College AI Assistant</h3>
+
+                <div class="chat-box" id="chatBox">
+                    <div class="message bot">
+                        Hello! Welcome to Campus Pro.
+
+                        Ask me about your timetable, exams,
+                        holidays, notices or college contact details.
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input
+                        type="text"
+                        id="question"
+                        placeholder="Ask something about your college..."
+                        onkeydown="if(event.key === 'Enter') askQuestion()"
+                    >
+
+                    <button id="askButton" onclick="askQuestion()">
+                        Ask
+                    </button>
+                </div>
+
+                <div class="voice-buttons">
+                    <button onclick="startVoice()">🎤 Speak</button>
+                    <button onclick="clearChat()">Clear Chat</button>
+                </div>
+
+            </div>
+
+            <div class="panel" id="notices">
+
+                <h3>📢 College Updates</h3>
+
+                <div class="notice">
+                    <strong>🎓 Academic Information</strong>
+                    <p>Ask the AI assistant for academic information.</p>
+                </div>
+
+                <div class="notice">
+                    <strong>📝 Examination Updates</strong>
+                    <p>Check examination information and announcements.</p>
+                </div>
+
+                <div class="notice">
+                    <strong>📌 Important Notices</strong>
+                    <p>Stay informed about college announcements.</p>
+                </div>
+
+                <div class="quote">
+                    "Your future is created by what you do today,
+                    not tomorrow."
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            Campus Pro | Voice-Based College Assistant
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+function addMessage(message, sender) {
+    const chatBox = document.getElementById("chatBox");
+    const div = document.createElement("div");
+
+    div.className = "message " + sender;
+    div.textContent = message;
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showInfo(category) {
+    document.getElementById("question").value =
+        "Show me my " + category;
+
+    askQuestion();
+}
+
+async function askQuestion() {
+    const input = document.getElementById("question");
+    const button = document.getElementById("askButton");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    addMessage(question, "user");
+    input.value = "";
+    button.disabled = true;
+    button.textContent = "Loading...";
+
+    try {
+        const response = await fetch("/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Server error: " + response.status);
+        }
+
+        const data = await response.json();
+
+        const answer =
+            data.answer || "Sorry, I couldn't find an answer.";
+
+        addMessage(answer, "bot");
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+
+            const speech = new SpeechSynthesisUtterance(answer);
+            speech.lang = "en-IN";
+            window.speechSynthesis.speak(speech);
+        }
+
+    } catch (error) {
+        addMessage(
+            "Unable to connect to the server. Please try again.",
+            "bot"
+        );
+
+        console.error(error);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Ask";
+    }
+}
+
+function startVoice() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        addMessage(
+            "Voice input is not supported in this browser.",
+            "bot"
+        );
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onresult = function(event) {
+        document.getElementById("question").value =
+            event.results[0][0].transcript;
+
+        askQuestion();
+    };
+
+    recognition.onerror = function() {
+        addMessage(
+            "Voice recognition failed. Please try again.",
+            "bot"
+        );
+    };
+
+    recognition.start();
+}
+
+function clearChat() {
+    document.getElementById("chatBox").innerHTML = "";
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    addMessage(
+        "Chat cleared. Ask me a new college-related question!",
+        "bot"
+    );
+}
+
+</script>
+
+</body>
+</html>
